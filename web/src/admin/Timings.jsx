@@ -31,7 +31,7 @@ export default function Timings() {
         allow_scheduled_orders: s.allow_scheduled_orders, max_schedule_days_ahead: Number(s.max_schedule_days_ahead),
         is_temporarily_closed: s.is_temporarily_closed, temporary_closure_until: s.is_temporarily_closed && s.temporary_closure_until ? new Date(s.temporary_closure_until).toISOString() : null,
         is_emergency_closed: s.is_emergency_closed, closure_message: s.closure_message || null,
-        support_phone: s.support_phone || null, support_whatsapp: s.support_whatsapp || null, gstin: s.gstin || null,
+        sms_otp_enabled: s.sms_otp_enabled, support_phone: s.support_phone || null, support_whatsapp: s.support_whatsapp || null, gstin: s.gstin || null,
       }).eq('id', 1))
       for (const d of days) {
         await q(supabase.from('shop_timings').update({ is_open: d.is_open, opens_at: d.opens_at, closes_at: d.closes_at,
@@ -91,6 +91,7 @@ export default function Timings() {
           <label className="f">Schedule up to (days ahead)<input className="input" type="number" min="0" max="14" value={s.max_schedule_days_ahead} onChange={set('max_schedule_days_ahead')} /></label>
         </div>
         <label className="check"><input type="checkbox" checked={s.allow_scheduled_orders} onChange={set('allow_scheduled_orders')} />Allow customers to schedule orders while the shop is closed</label>
+        <label className="check"><input type="checkbox" checked={s.sms_otp_enabled} onChange={set('sms_otp_enabled')} />Show "Login with SMS OTP" (switch on only after the SMS service is set up)</label>
         <div className="grid3">
           <label className="f">Support phone<input className="input" value={s.support_phone || ''} onChange={set('support_phone')} placeholder="+91…" /></label>
           <label className="f">Support WhatsApp<input className="input" value={s.support_whatsapp || ''} onChange={set('support_whatsapp')} placeholder="+91…" /></label>
